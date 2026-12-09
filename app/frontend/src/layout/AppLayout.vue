@@ -6,6 +6,7 @@ import { useUserStore } from '@/stores/user'
 import SettingsModal from '@/components/modals/SettingsModal.vue'
 import Sidebar from '@/components/Sidebar.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
+import EnlaceGithub from '@/components/EnlaceGithub.vue'
 import ModalRenombrar from '@/components/modals/ModalRenombrar.vue'
 import ModalMover from '@/components/modals/ModalMover.vue'
 import ModalPrevisualizar from '@/components/modals/ModalPrevisualizar.vue'
@@ -15,6 +16,9 @@ import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import { useConfirmacion } from '@/composables/useConfirmacion'
 import PombaLogo from '@/components/PombaLogo.vue'
+
+// El enlace a GitHub solo en la demo pública, que es para quien visita el portfolio
+const esDemo = import.meta.env.MODE === 'demo'
 
 const gestor = useGestorItems()
 const userStore = useUserStore()
@@ -206,7 +210,11 @@ function clasesSnackbar(notif) {
 
         <!-- Controles derecha -->
         <div class="hidden sm:flex items-center gap-2 shrink-0">
-          <ThemeToggle />
+          <!-- Juntos: cada botón redondo es más ancho que su icono y quedaban más separados que la foto -->
+          <div class="flex items-center -space-x-1">
+            <ThemeToggle />
+            <EnlaceGithub v-if="esDemo" />
+          </div>
 
           <button
             class="w-9 h-9 rounded-full shrink-0 p-0 border-0 bg-transparent focus:outline-none cursor-pointer"
