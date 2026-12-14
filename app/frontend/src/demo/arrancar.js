@@ -21,16 +21,9 @@ function ponerAviso() {
   document.body.appendChild(aviso)
 }
 
-// Django firma el enlace para que se descargue; aquí lo hace el atributo download, con el nombre que manda respuestas.js
-function descargarSinSalir(e) {
-  const nombre = e.target.href?.split?.('#descargar=')[1]
-  if (nombre) e.target.download = decodeURIComponent(nombre)
-}
-
 export async function arrancarDemo() {
   reiniciar()
   ponerAviso()
-  document.addEventListener('click', descargarSinSalir, true)
   await setupWorker(...respuestas).start({
     serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
     onUnhandledRequest: 'bypass',
