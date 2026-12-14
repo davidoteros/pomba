@@ -314,7 +314,7 @@ export const respuestas = [
     return HttpResponse.json(serializar(item), { status: 201 })
   }),
 
-  // --- Ver y descargar (descargar sacaría al visitante de la demo) ---
+  // --- Ver y descargar (el ZIP y las versiones de audio no están en la demo) ---
   http.get(`${API}/items/:id/previsualizar/`, ({ params }) => {
     const item = activo(params.id)
     if (!item) return noEncontrado()
@@ -327,7 +327,12 @@ export const respuestas = [
     if (!url) return noEncontrado()
     return new HttpResponse(await (await fetch(url)).blob())
   }),
-  http.get(`${API}/items/:id/descargar_archivo/`, noDisponible),
+  // #descargar= lleva el nombre a arrancar.js, que hace que el enlace descargue en vez de salir de la demo
+  http.get(`${API}/items/:id/descargar_archivo/`, ({ params }) => {
+    const item = activo(params.id)
+    if (!item) return noEncontrado()
+    return HttpResponse.json({ url: `${item.url}#descargar=${encodeURIComponent(item.nombre)}` })
+  }),
   http.post(`${API}/items/descargar/`, noDisponible),
 
   // --- Versiones de audio ---
