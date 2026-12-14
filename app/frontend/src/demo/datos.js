@@ -1,5 +1,6 @@
 // Estado en memoria de la demo: la cuenta de ejemplo y lo que el visitante va cambiando
 import urlBienvenida from './ficheros/bienvenida.pdf?url'
+import urlCv from './ficheros/cv.pdf?url'
 import urlAjito from './ficheros/ajito.jpg?url'
 import urlMinimal from './ficheros/minimal-tech-house.mp3?url'
 import urlMarga from './ficheros/marga.mp3?url'
@@ -90,6 +91,7 @@ export function reiniciar() {
   }))
 
   crearArchivo({ nombre: 'Bienvenida a Pomba.pdf', url: urlBienvenida, mime_type: 'application/pdf', tamano_bytes: 215540, favorito: true, fecha: haceDias(1) })
+  crearArchivo({ nombre: 'Curriculum Vitae - David Otero.pdf', url: urlCv, mime_type: 'application/pdf', tamano_bytes: 491168, favorito: true, fecha: haceDias(2) })
   // En la papelera, una foto repetida
   crearArchivo({ nombre: '049321 (1).JPG', padre: misFotos.id, url: urlsMisFotos['./ficheros/mis-fotos/049321.jpg'], miniatura: miniatura('049321'), mime_type: 'image/jpeg', tamano_bytes: 156806, eliminado: true, fecha: haceDias(4), metadatos: { ancho: 1600, alto: 1080 } })
 
